@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#11131A"/>
+  <rect x="48" y="42" width="1104" height="666" rx="10" fill="#171A24" stroke="#2B3142"/>
+  <text x="84" y="96" fill="#F97316" font-family="monospace" font-size="16" font-weight="bold">SONATRACH EP — RESOURCE &amp; TEAM WORKFLOWS</text>
+  <rect x="84" y="128" width="1032" height="54" rx="6" fill="#202534"/>
+  <rect x="84" y="200" width="1032" height="54" rx="6" fill="#1B202D"/>
+  <rect x="84" y="272" width="1032" height="54" rx="6" fill="#202534"/>
+  <rect x="84" y="344" width="1032" height="54" rx="6" fill="#1B202D"/>
+  <rect x="84" y="416" width="1032" height="54" rx="6" fill="#202534"/>
+  <rect x="84" y="488" width="1032" height="54" rx="6" fill="#1B202D"/>
+  <rect x="84" y="560" width="1032" height="54" rx="6" fill="#202534"/>
+  <circle cx="116" cy="155" r="8" fill="#10B981"/>
+  <circle cx="116" cy="227" r="8" fill="#10B981"/>
+  <circle cx="116" cy="299" r="8" fill="#F97316"/>
+  <circle cx="116" cy="371" r="8" fill="#10B981"/>
+  <circle cx="116" cy="443" r="8" fill="#38BDF8"/>
+  <circle cx="116" cy="515" r="8" fill="#10B981"/>
+  <circle cx="116" cy="587" r="8" fill="#10B981"/>
+</svg>
