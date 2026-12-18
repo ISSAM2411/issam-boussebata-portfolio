@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { EVENTS_SHOWCASE, PROFILE, PROJECTS } from '../data/portfolioData';
 
 interface PreloaderProps {
   onComplete?: () => void;
 }
+
+const PRELOAD_URLS = Array.from(
+  new Set([
+    PROFILE.photo,
+    ...PROJECTS.flatMap((p) => p.heroImages),
+    ...EVENTS_SHOWCASE.map((e) => e.image),
+  ])
+);
+
+const REQUIRED_RATIO = 0.7;
 
 export function Preloader({ onComplete }: PreloaderProps) {
   const [done, setDone] = useState(false);
@@ -33,87 +44,159 @@ export function Preloader({ onComplete }: PreloaderProps) {
     }
 
     document.body.style.overflow = 'hidden';
+    let cancelled = false;
+    let introDone = false;
+    let assetsReady = false;
+    let revealed = false;
+
+    const total = PRELOAD_URLS.length;
+    const requiredCount = Math.max(1, Math.ceil(total * REQUIRED_RATIO));
+    let loaded = 0;
     const counter = { val: 0 };
 
-    const ctx = gsap.context(() => {
-      const chars = lettersRef.current ? Array.from(lettersRef.current.querySelectorAll('.loader-char')) : [];
+    const updateProgress = (targetPct: number) => {
+      if (cancelled || revealed) return;
+      gsap.to(counter, {
+        val: targetPct,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: 'auto',
+        onUpdate: () => {
+          const v = Math.round(counter.val);
+          setPercent(v);
+          if (v < 30) setStatusText('INITIALIZING SYSTEMS');
+          else if (v < 65) setStatusText(`LOADING ${PROJECTS.length} CASE STUDIES`);
+          else if (v < 95) setStatusText('SYNCING WEBP ASSETS & EVENTS');
+          else setStatusText('SYSTEM READY');
+        },
+      });
+      if (centerLineRef.current) {
+        gsap.to(centerLineRef.current, {
+          scaleX: Math.max(0.05, targetPct / 100),
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      }
+    };
 
-      const tl = gsap.timeline({
+    const tryReveal = () => {
+      if (cancelled || revealed || !introDone || !assetsReady) return;
+      revealed = true;
+
+      const revealTl = gsap.timeline({
         onComplete: () => {
+          if (cancelled) return;
           document.body.style.overflow = '';
           setDone(true);
           onCompleteRef.current?.();
         },
       });
 
-      tl.fromTo(
-        totemRef.current,
-        { scale: 0.75, opacity: 0, rotate: -45 },
-        { scale: 1, opacity: 1, rotate: 45, duration: 0.55, ease: 'power3.out' }
-      )
-        .fromTo(
-          chars,
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.04, duration: 0.45, ease: 'power3.out' },
-          '-=0.3'
-        )
-        .to(
-          counter,
-          {
-            val: 100,
-            duration: 1.35,
-            ease: 'power2.inOut',
-            onUpdate: () => {
-              const v = Math.round(counter.val);
-              setPercent(v);
-              if (v < 35) setStatusText('INITIALIZING SYSTEMS');
-              else if (v < 70) setStatusText('LOADING 11 CASE STUDIES');
-              else if (v < 95) setStatusText('SYNCING ASSETS & TELEMETRY');
-              else setStatusText('SYSTEM READY');
-            },
+      revealTl
+        .to(counter, {
+          val: 100,
+          duration: 0.3,
+          ease: 'power2.out',
+          onUpdate: () => {
+            setPercent(Math.round(counter.val));
+            setStatusText('SYSTEM READY');
           },
-          0.15
-        )
+        })
         .to(
           centerLineRef.current,
           {
             scaleX: 1,
-            duration: 1.35,
-            ease: 'power2.inOut',
+            duration: 0.3,
+            ease: 'power2.out',
           },
-          0.15
+          '<'
         )
         .to([totemRef.current, lettersRef.current, metaRef.current], {
           opacity: 0,
           y: -14,
-          duration: 0.35,
+          duration: 0.32,
           ease: 'power2.in',
         })
         .to(
           centerLineRef.current,
           {
             opacity: 0,
-            duration: 0.2,
+            duration: 0.18,
           },
           '<'
         )
         .to(topCurtainRef.current, {
           yPercent: -100,
-          duration: 0.8,
+          duration: 0.75,
           ease: 'expo.inOut',
         })
         .to(
           bottomCurtainRef.current,
           {
             yPercent: 100,
-            duration: 0.8,
+            duration: 0.75,
             ease: 'expo.inOut',
           },
           '<'
         );
+    };
+
+    const ctx = gsap.context(() => {
+      const chars = lettersRef.current ? Array.from(lettersRef.current.querySelectorAll('.loader-char')) : [];
+
+      const introTl = gsap.timeline({
+        onComplete: () => {
+          introDone = true;
+          tryReveal();
+        },
+      });
+
+      introTl
+        .fromTo(
+          totemRef.current,
+          { scale: 0.75, opacity: 0, rotate: -45 },
+          { scale: 1, opacity: 1, rotate: 45, duration: 0.45, ease: 'power3.out' }
+        )
+        .fromTo(
+          chars,
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.03, duration: 0.4, ease: 'power3.out' },
+          '-=0.25'
+        );
     }, overlayRef);
 
+    const onAssetSettled = () => {
+      if (cancelled) return;
+      loaded += 1;
+      const rawPct = Math.round((loaded / total) * 100);
+      const scaledToThreshold = Math.min(95, Math.round((loaded / requiredCount) * 95));
+      updateProgress(Math.max(rawPct, scaledToThreshold));
+
+      if (loaded >= requiredCount && !assetsReady) {
+        assetsReady = true;
+        tryReveal();
+      }
+    };
+
+    PRELOAD_URLS.forEach((src) => {
+      const img = new Image();
+      img.onload = onAssetSettled;
+      img.onerror = onAssetSettled;
+      img.src = src;
+    });
+
+    // Safety fallback so offline/stalled networks never trap the user
+    const safetyTimer = window.setTimeout(() => {
+      if (!assetsReady) {
+        assetsReady = true;
+        tryReveal();
+      }
+    }, 15000);
+
     return () => {
+      cancelled = true;
+      window.clearTimeout(safetyTimer);
       document.body.style.overflow = '';
       ctx.revert();
     };

@@ -53,7 +53,6 @@ function BentoProjectCard({
             key={`${project.slug}-${i}`}
             src={src}
             alt={`${project.title} preview ${i + 1}`}
-            loading="lazy"
             className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ${
               slideIdx === i ? 'opacity-100 scale-100 group-hover:scale-[1.03]' : 'opacity-0 scale-105'
             }`}

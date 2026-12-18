@@ -38,7 +38,6 @@ export function EventsSection({ lang }: EventsSectionProps) {
               <img
                 src={ev.image}
                 alt={ev.title}
-                loading="lazy"
                 className="w-full h-auto block object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <div className="pointer-events-none absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-1.5 p-4 text-center">
