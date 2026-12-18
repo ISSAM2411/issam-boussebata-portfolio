@@ -73,7 +73,7 @@ export function AboutExperience({ lang }: AboutExperienceProps) {
             {/* Quick KPI Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-white/10 py-6">
               {[
-                { val: '14+', fr: 'Projets Livrés', en: 'Projects Built' },
+                { val: '13+', fr: 'Projets Livrés', en: 'Projects Built' },
                 { val: 'CTO', fr: 'Global Trade Support', en: 'Global Trade Support' },
                 { val: '25k+', fr: 'Flux Temps Réel', en: 'Real-Time Entities' },
                 { val: lang === 'fr' ? '2 Diplômes' : '2 Degrees', fr: "Ingénieur d'État & Master", en: 'State Eng. & MSc CS' },

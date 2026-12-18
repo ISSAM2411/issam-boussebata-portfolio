@@ -112,8 +112,8 @@ export function Hero({ lang, ready }: HeroProps) {
           <div className="flex items-start justify-between gap-3">
             <p className="font-mono text-[10px] leading-[1.45] tracking-[0.06em] uppercase font-medium">
               {lang === 'fr'
-                ? 'EXPLOREZ MES 14 PROJETS FULL-STACK, WEBGL 3D, AIS & DESKTOP'
-                : 'DISCOVER HOW I BUILD — 14 FULL-STACK, 3D & REAL-TIME SYSTEMS'}
+                ? 'EXPLOREZ MES 13 PROJETS FULL-STACK, WEBGL 3D, AIS & DESKTOP'
+                : 'DISCOVER HOW I BUILD — 13 FULL-STACK, 3D & REAL-TIME SYSTEMS'}
             </p>
             <button
               onClick={() => setCardVisible(false)}

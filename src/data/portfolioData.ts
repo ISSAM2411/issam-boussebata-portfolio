@@ -1,4 +1,4 @@
-﻿export type ProjectCategory =
+export type ProjectCategory =
   | 'all'
   | 'platforms'
   | 'ecommerce'
@@ -848,54 +848,55 @@ export const PROJECTS: PortfolioProject[] = [
       },
     ],
   },
-  {
-    slug: 'easy-way',
-    index: '11',
-    title: 'EASY WAY',
-    shortTitle: 'EASY WAY',
-    subtitle: 'Application Mobile de Navigation Urbaine & Évaluation de Trajets',
-    subtitleEn: 'Mobile Urban Navigation & Route Evaluation App',
-    location: 'Mobile · React Native',
-    year: '2023',
-    status: 'Completed',
-    category: 'academic',
-    categoryLabel: 'Application Mobile',
-    categoryLabelEn: 'Mobile App',
-    accentColor: '#EC4899',
-    accentSoft: '#F9A8D4',
-    role: 'Mobile Developer',
-    roleEn: 'Mobile Developer',
-    client: 'Projet Mobilité Urbaine',
-    stack: ['React Native', 'Google Maps API', 'Firebase', 'Node.js'],
-    heroImages: ['/legacy/events/Haick24.webp'],
-    summary:
-      "Application mobile de navigation intelligente permettant d'optimiser et d'évaluer les trajets urbains grâce à l'intégration de Google Maps API et la synchronisation Firebase.",
-    summaryEn:
-      'Cross-platform mobile application for urban route optimization and community trip evaluation built with React Native, Google Maps API, and Firebase.',
-    challenge:
-      "Croiser les données cartographiques Google Maps avec des retours d'expérience communautaires en mobilité urbaine.",
-    challengeEn:
-      'Combine Google Maps routing with real-time community trip ratings on mobile.',
-    solution:
-      'Application React Native connectée à Google Maps SDK, Firebase Auth/Firestore et services Node.js.',
-    solutionEn:
-      'React Native client integrated with Google Maps SDK, Firebase, and Node.js backend services.',
-    metrics: [
-      { value: 'React Native', label: 'Application iOS & Android', labelEn: 'Cross-Platform Mobile' },
-      { value: 'Google Maps', label: 'Routage & géolocalisation', labelEn: 'Maps & Geolocation' },
-    ],
-    gallerySections: [
-      {
-        label: 'CONTEXTE & MOBILITÉ',
-        labelEn: 'MOBILE NAVIGATION CONTEXT',
-        layout: 'single',
-        images: [{ src: '/legacy/events/Haick24.webp', caption: 'Écosystème mobile & hackathons mobilité', captionEn: 'Mobile & Hackathon Ecosystem' }],
-      },
-    ],
-  },
+  // Temporarily hidden:
+  // {
+  //   slug: 'easy-way',
+  //   index: '11',
+  //   title: 'EASY WAY',
+  //   shortTitle: 'EASY WAY',
+  //   subtitle: 'Application Mobile de Navigation Urbaine & Évaluation de Trajets',
+  //   subtitleEn: 'Mobile Urban Navigation & Route Evaluation App',
+  //   location: 'Mobile · React Native',
+  //   year: '2023',
+  //   status: 'Completed',
+  //   category: 'academic',
+  //   categoryLabel: 'Application Mobile',
+  //   categoryLabelEn: 'Mobile App',
+  //   accentColor: '#EC4899',
+  //   accentSoft: '#F9A8D4',
+  //   role: 'Mobile Developer',
+  //   roleEn: 'Mobile Developer',
+  //   client: 'Projet Mobilité Urbaine',
+  //   stack: ['React Native', 'Google Maps API', 'Firebase', 'Node.js'],
+  //   heroImages: ['/legacy/events/Haick24.webp'],
+  //   summary:
+  //     "Application mobile de navigation intelligente permettant d'optimiser et d'évaluer les trajets urbains grâce à l'intégration de Google Maps API et la synchronisation Firebase.",
+  //   summaryEn:
+  //     'Cross-platform mobile application for urban route optimization and community trip evaluation built with React Native, Google Maps API, and Firebase.',
+  //   challenge:
+  //     "Croiser les données cartographiques Google Maps avec des retours d'expérience communautaires en mobilité urbaine.",
+  //   challengeEn:
+  //     'Combine Google Maps routing with real-time community trip ratings on mobile.',
+  //   solution:
+  //     'Application React Native connectée à Google Maps SDK, Firebase Auth/Firestore et services Node.js.',
+  //   solutionEn:
+  //     'React Native client integrated with Google Maps SDK, Firebase, and Node.js backend services.',
+  //   metrics: [
+  //     { value: 'React Native', label: 'Application iOS & Android', labelEn: 'Cross-Platform Mobile' },
+  //     { value: 'Google Maps', label: 'Routage & géolocalisation', labelEn: 'Maps & Geolocation' },
+  //   ],
+  //   gallerySections: [
+  //     {
+  //       label: 'CONTEXTE & MOBILITÉ',
+  //       labelEn: 'MOBILE NAVIGATION CONTEXT',
+  //       layout: 'single',
+  //       images: [{ src: '/legacy/events/Haick24.webp', caption: 'Écosystème mobile & hackathons mobilité', captionEn: 'Mobile & Hackathon Ecosystem' }],
+  //     },
+  //   ],
+  // },
   {
     slug: 'cse-club-website',
-    index: '12',
+    index: '11',
     title: 'CSE.CLUB',
     shortTitle: 'CSE.CLUB',
     subtitle: 'Site Officiel du Club Scientifique de l’ESI — Animations & Motion Design',
@@ -951,7 +952,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     slug: 'caa-2024',
-    index: '13',
+    index: '12',
     title: 'CSE AROUND ALGERIA 24',
     shortTitle: 'CAA 2024',
     subtitle: 'Portail National Multi-Wilayas (+10 Wilayas) — Événement Technologique CSE',
@@ -1007,7 +1008,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     slug: 'open-source-day-2023',
-    index: '14',
+    index: '13',
     title: 'OPEN SOURCE DAY 2023',
     shortTitle: 'OPEN SOURCE DAY',
     subtitle: 'Site Officiel Open Source Day (CSE × Yucca Labs) — Sections Sponsors & Footer',
