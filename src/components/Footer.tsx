@@ -357,7 +357,7 @@ export function Footer({ lang }: FooterProps) {
             <ul className="space-y-2.5 text-sm text-white/70">
               <li>
                 <a href="#hero" className="hover:text-[#00FB96] transition-colors">
-                  Accueil
+                  {lang === 'fr' ? 'Accueil' : 'Home'}
                 </a>
               </li>
               <li>

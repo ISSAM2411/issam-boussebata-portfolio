@@ -17,9 +17,13 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 gsap.registerPlugin(ScrollTrigger);
 
 function PortfolioShell() {
-  const [lang, setLang] = useState<Lang>('fr');
+  const [lang, setLang] = useState<Lang>('en');
   const [ready, setReady] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   useEffect(() => {
     const lenis = new Lenis({

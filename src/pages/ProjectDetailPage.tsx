@@ -248,7 +248,7 @@ export function ProjectDetailPage({ lang }: ProjectDetailPageProps) {
             to="/"
             className="h-3.5 w-3.5 rounded-full transition-transform hover:scale-125"
             style={{ backgroundColor: project.accentSoft }}
-            title="Retour accueil"
+            title={lang === 'fr' ? 'Retour accueil' : 'Back home'}
           />
 
           <button
