@@ -1,4 +1,4 @@
-export type ProjectCategory =
+﻿export type ProjectCategory =
   | 'all'
   | 'platforms'
   | 'ecommerce'
@@ -38,6 +38,7 @@ export interface PortfolioProject {
   stack: string[];
   liveUrl?: string;
   githubUrl?: string;
+  confidential?: boolean;
   heroImages: string[];
   summary: string;
   summaryEn: string;
@@ -54,39 +55,30 @@ export interface PortfolioProject {
 export interface EventItem {
   id: string;
   title: string;
-  category: string;
-  categoryEn: string;
-  year: string;
-  location: string;
-  role: string;
-  roleEn: string;
-  description: string;
-  descriptionEn: string;
   image: string;
-  url?: string;
-  slugLink?: string;
-  tag: string;
+  date?: string;
+  dateEn?: string;
 }
 
 export const PROFILE = {
   fullName: 'BOUSSEBATA ISSAM',
   firstName: 'ISSAM',
   lastName: 'BOUSSEBATA',
-  roleFr: 'Ingénieur Logiciel & Développeur Full-Stack',
-  roleEn: 'Software Engineer & Full-Stack Developer',
+  roleFr: "CTO @ Global Trade Support · Développeur Web, Spécialiste SEO & Ingénieur Informatique",
+  roleEn: 'CTO @ Global Trade Support · Web Developer, SEO Specialist & CS Engineer',
   taglineFr:
-    "Étudiant en 4ᵉ année à l'ESI Alger · Président du Club Scientifique CSE · Développeur Frontend chez Ourquilane · Architecte de plateformes Web, 3D, Temps Réel & Desktop",
+    "CTO chez Global Trade Support (GTS) · Développeur Web & Spécialiste SEO · Double diplôme Ingénieur d'État & Master en Informatique (ESI Alger) · Ex-Président du CSE",
   taglineEn:
-    '4th Year Student at Higher National School of Computer Science (ESI) · President of CSE Club · Frontend Developer at Ourquilane · Full-Stack & Real-Time Systems Engineer',
+    "CTO at Global Trade Support (GTS) · Web Developer & SEO Specialist · Dual Degree: State Engineer & Master's in Computer Science (ESI Algiers) · Former CSE President",
   bio1Fr:
-    "Ingénieur logiciel passionné et étudiant en 4ᵉ année à l'École Nationale Supérieure d'Informatique (ESI Alger), je conçois des systèmes complets allant d'interfaces interactives haute fidélité (React, Next.js, Three.js, GSAP) jusqu'aux architectures backend robustes (Laravel, Node.js, WebSockets, Electron).",
+    "Titulaire d'un double diplôme — Ingénieur d'État en Informatique et Master en Informatique de l'École Nationale Supérieure d'Informatique (ESI Alger) — et actuellement CTO chez Global Trade Support (GTS), je suis Développeur Web & Spécialiste SEO concevant des systèmes complets allant d'interfaces haute fidélité optimisées pour le référencement (React, Next.js, Three.js, GSAP) jusqu'aux architectures backend robustes (Laravel, Node.js, WebSockets, Electron).",
   bio1En:
-    "I'm a passionate software engineer and 4th-year student at the Higher National School of Computer Science (ESI). With a strong foundation in both frontend and backend technologies, I specialize in crafting high-impact web, real-time, and desktop solutions.",
+    "Holding both a State Engineer degree and a Master's degree in Computer Science from the Higher National School of Computer Science (ESI Algiers), and currently serving as CTO at Global Trade Support (GTS), I am a Web Developer & SEO Specialist architecting high-performance, search-optimized web, 3D, real-time, and desktop systems.",
   bio2Fr:
-    "En tant que Président du Club Scientifique de l'ESI (CSE) et développeur chez Ourquilane et GTS, je combine rigueur technique, leadership d'équipe et sens du design produit pour livrer des plateformes utilisées en conditions réelles par des milliers de participants et d'entreprises.",
+    "Ancien Président du Club Scientifique de l'ESI (CSE), ex-Frontend Developer chez Yalidine El Djazair et Web Developer chez Alias Agency, je combine leadership technique, stratégie SEO, vision produit et rigueur d'ingénierie pour piloter et livrer des plateformes à fort impact.",
   bio2En:
-    'Serving as President of the CSE Club at ESI and building production platforms at Ourquilane & GTS, I combine engineering rigor with leadership and editorial craft to ship systems used in real-world international events and enterprise operations.',
-  photo: '/legacy/issam.jpg',
+    'Former President of the CSE Club at ESI, previously Frontend Developer at Yalidine El Djazair and Web Developer at Alias Agency, I combine executive technical leadership, technical SEO expertise, and product craft to ship high-impact production platforms.',
+  photo: '/legacy/issam.webp',
   location: 'Algiers, Algeria',
   email: 'i.boussebata@gts-algeria.com',
   github: 'https://github.com/ISSAM2411',
@@ -95,8 +87,29 @@ export const PROFILE = {
   linkedinHandle: 'linkedin.com/in/issam-boussebata',
 };
 
-export const TIMELINE = {
+export interface TimelineEntry {
+  period: string;
+  periodEn?: string;
+  title: string;
+  titleEn: string;
+  desc: string;
+  descEn: string;
+  url?: string;
+}
+
+export const TIMELINE: {
+  education: TimelineEntry[];
+  activities: TimelineEntry[];
+  work: TimelineEntry[];
+} = {
   education: [
+    {
+      period: '2025 / 2026',
+      title: "Ingénieur d'État & Master en Informatique — ESI Alger",
+      titleEn: "State Engineer & Master's Degree in Computer Science — ESI Algiers",
+      desc: "Double diplôme obtenu à l'École Nationale Supérieure d'Informatique : Ingénieur d'État en Informatique (SIT) et Master en Sciences Informatiques.",
+      descEn: "Graduated with dual degrees from the Higher National School of Computer Science (ESI): State Engineer in Computer Science (SIT) and Master's Degree in Computer Science.",
+    },
     {
       period: '2024 / 2025',
       title: '2CS — ESI Alger (Spécialité SIT)',
@@ -158,25 +171,45 @@ export const TIMELINE = {
   ],
   work: [
     {
-      period: '2025 — 2026',
-      title: 'Ingénieur Full-Stack & Systèmes — Projets GTS & Freelance',
-      titleEn: 'Full-Stack & Systems Engineer — GTS & Freelance',
-      desc: 'Conception et mise en production complète de CIEM 2026, ABM Barcelona 2026, ADF 2026, ClubKit (3D), VesselTrack Live (AIS/GFW) et GTS Mailing (Electron).',
-      descEn: 'End-to-end engineering & cPanel CI/CD deployment of CIEM 2026, ABM Barcelona 2026, ADF 2026, ClubKit 3D, VesselTrack AIS, and GTS Mailing Electron.',
+      period: 'Sept 2026 — Présent',
+      periodEn: 'Sept 2026 — Present',
+      title: 'CTO (Chief Technology Officer) — Global Trade Support (GTS)',
+      titleEn: 'CTO (Chief Technology Officer) — Global Trade Support (GTS)',
+      desc: "Direction technique, architecture logicielle et pilotage de l'ensemble des plateformes web, systèmes temps réel, outils desktop et déploiements cloud de Global Trade Support.",
+      descEn: 'Leading technology strategy, system architecture, and full-cycle engineering of web platforms, real-time systems, desktop tools, and cloud deployments at Global Trade Support.',
+      url: 'https://gts-algeria.com/',
     },
     {
-      period: 'Nov 2024 — Présent',
-      title: 'Frontend Developer — Ourquilane',
-      titleEn: 'Frontend Developer — Ourquilane',
-      desc: 'Développement d’interfaces web modernes, composants réactifs et intégration UI/UX performante.',
-      descEn: 'Building modern frontend architectures and responsive user experiences at Ourquilane.',
+      period: 'Août 2025 — Présent',
+      periodEn: 'Aug 2025 — Present',
+      title: 'Web Developer — Alias Agency',
+      titleEn: 'Web Developer — Alias Agency',
+      desc: "Conception et développement de sites et applications web modernes, interfaces sur mesure et expériences digitales pour les clients d'Alias Agency.",
+      descEn: 'Designing and building modern websites, web applications, and custom digital experiences at Alias Agency.',
     },
     {
-      period: 'Juil — Sep 2024',
-      title: 'Stagiaire Frontend Developer — Ourquilane',
-      titleEn: 'Frontend Developer Intern — Ourquilane',
-      desc: 'Stage immersif de 3 mois en développement frontend React / TypeScript.',
-      descEn: '3-month internship as Frontend Developer.',
+      period: 'Sept 2025 — Juin 2026',
+      periodEn: 'Sept 2025 — June 2026',
+      title: 'Stagiaire Data Science & Intelligence Artificielle — Alias Agency',
+      titleEn: 'Data Science & Artificial Intelligence Intern — Alias Agency',
+      desc: "Stage de spécialisation en science des données et intelligence artificielle : modélisation, analyse de données et intégration de briques IA au sein d'Alias Agency.",
+      descEn: 'Data Science and Artificial Intelligence internship focusing on data modeling, analytics, and AI feature integration at Alias Agency.',
+    },
+    {
+      period: 'Nov 2024 — Août 2026',
+      periodEn: 'Nov 2024 — Aug 2026',
+      title: 'Frontend Developer — Yalidine El Djazair',
+      titleEn: 'Frontend Developer — Yalidine El Djazair',
+      desc: 'Développement d’interfaces web modernes, composants réactifs et expériences utilisateurs performantes chez Yalidine El Djazair.',
+      descEn: 'Building modern frontend architectures, reactive interfaces, and high-performance user experiences at Yalidine El Djazair.',
+    },
+    {
+      period: 'Juin 2024 — Sept 2024',
+      periodEn: 'June 2024 — Sept 2024',
+      title: 'Stagiaire Développeur — Yalidine El Djazair',
+      titleEn: 'Developer Intern — Yalidine El Djazair',
+      desc: 'Stage de développement logiciel et web au sein des équipes techniques de Yalidine El Djazair.',
+      descEn: 'Software and web development internship with the engineering team at Yalidine El Djazair.',
     },
   ],
 };
@@ -184,7 +217,7 @@ export const TIMELINE = {
 export const SKILLS_GROUPS = [
   {
     group: 'Frontend & Motion',
-    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js', 'GSAP', 'Angular', 'Flutter', 'Dart'],
+    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js', 'GSAP', 'Angular', 'Flutter', 'Dart', 'Technical SEO'],
   },
   {
     group: 'Backend & Real-Time',
@@ -223,9 +256,9 @@ export const PROJECTS: PortfolioProject[] = [
     liveUrl: 'https://ciem2026.gts-algeria.com/',
     githubUrl: 'https://github.com/ISSAM2411/CIEM',
     heroImages: [
-      '/screenshots/ciem/thumbnail.jpg',
-      '/screenshots/ciem/01-hero.png',
-      '/screenshots/ciem/04-speakers.png',
+      '/screenshots/ciem/thumbnail.webp',
+      '/screenshots/ciem/01-hero.webp',
+      '/screenshots/ciem/04-speakers.webp',
     ],
     summary:
       "Plateforme complète de la 4ᵉ Conférence Internationale sur l'Économie Maritime (CIEM 2026). Elle couvre le site vitrine trilingue (FR/EN/AR RTL), 4 portails d'accréditation, un moteur de génération de bulletins & badges PDF, un back-office complet avec CMS/RBAC, ainsi qu'une application Electron dédiée à l'émargement Jour-J sans connexion.",
@@ -253,12 +286,12 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'TRILINGUAL LANDING & SHOWCASE',
         layout: 'grid',
         images: [
-          { src: '/screenshots/ciem/01-hero.png', caption: 'Hero — 4ᵉ Édition CIEM 2026', captionEn: 'Hero — 4th Edition CIEM 2026' },
-          { src: '/screenshots/ciem/02-about.png', caption: 'À propos & Co-organisateurs GTS × WTCA', captionEn: 'About & Co-organizers GTS × WTCA' },
-          { src: '/screenshots/ciem/03-themes.png', caption: '4 Axes Thématiques Maritimes', captionEn: '4 Maritime Strategic Pillars' },
-          { src: '/screenshots/ciem/04-speakers.png', caption: 'Grille des Intervenants & Experts', captionEn: 'Speakers & Experts Showcase' },
-          { src: '/screenshots/ciem/05-programme.png', caption: 'Timeline du Programme Officiel', captionEn: 'Official Schedule Timeline' },
-          { src: '/screenshots/ciem/06-sponsors-partners.png', caption: 'Sponsors & Partenaires Institutionnels', captionEn: 'Sponsors & Institutional Partners' },
+          { src: '/screenshots/ciem/01-hero.webp', caption: 'Hero — 4ᵉ Édition CIEM 2026', captionEn: 'Hero — 4th Edition CIEM 2026' },
+          { src: '/screenshots/ciem/02-about.webp', caption: 'À propos & Co-organisateurs GTS × WTCA', captionEn: 'About & Co-organizers GTS × WTCA' },
+          { src: '/screenshots/ciem/03-themes.webp', caption: '4 Axes Thématiques Maritimes', captionEn: '4 Maritime Strategic Pillars' },
+          { src: '/screenshots/ciem/04-speakers.webp', caption: 'Grille des Intervenants & Experts', captionEn: 'Speakers & Experts Showcase' },
+          { src: '/screenshots/ciem/05-programme.webp', caption: 'Timeline du Programme Officiel', captionEn: 'Official Schedule Timeline' },
+          { src: '/screenshots/ciem/06-sponsors-partners.webp', caption: 'Sponsors & Partenaires Institutionnels', captionEn: 'Sponsors & Institutional Partners' },
         ],
       },
       {
@@ -266,54 +299,55 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'REGISTRATION, EXHIBITORS & FEEDBACK PORTALS',
         layout: 'grid',
         images: [
-          { src: '/screenshots/ciem/07-inscription.png', caption: 'Inscription Entreprise Multi-Délégués + PDF A4', captionEn: 'Multi-Delegate Registration + A4 PDF' },
-          { src: '/screenshots/ciem/08-exposer.png', caption: 'Portail Réservation de Stands Exposants', captionEn: 'Exhibitor Stand Reservation Portal' },
-          { src: '/screenshots/ciem/09-vip.png', caption: 'Accréditation VIP, Officiels & Presse', captionEn: 'VIP, Officials & Press Accreditation' },
-          { src: '/screenshots/ciem/11-upload-bulletin.png', caption: 'Dépôt Sécurisé du Bulletin Signé', captionEn: 'Token-Secured Signed Bulletin Upload' },
-          { src: '/screenshots/ciem/10-feedback.png', caption: 'Questionnaire Satisfaction Post-Événement', captionEn: 'Post-Event Satisfaction Survey' },
+          { src: '/screenshots/ciem/07-inscription.webp', caption: 'Inscription Entreprise Multi-Délégués + PDF A4', captionEn: 'Multi-Delegate Registration + A4 PDF' },
+          { src: '/screenshots/ciem/08-exposer.webp', caption: 'Portail Réservation de Stands Exposants', captionEn: 'Exhibitor Stand Reservation Portal' },
+          { src: '/screenshots/ciem/09-vip.webp', caption: 'Accréditation VIP, Officiels & Presse', captionEn: 'VIP, Officials & Press Accreditation' },
+          { src: '/screenshots/ciem/11-upload-bulletin.webp', caption: 'Dépôt Sécurisé du Bulletin Signé', captionEn: 'Token-Secured Signed Bulletin Upload' },
+          { src: '/screenshots/ciem/10-feedback.webp', caption: 'Questionnaire Satisfaction Post-Événement', captionEn: 'Post-Event Satisfaction Survey' },
         ],
       },
     ],
   },
   {
-    slug: 'clubkit-ecommerce',
+    slug: 'benji-ecommerce',
     index: '02',
-    title: 'CLUBKIT 3D',
-    shortTitle: 'CLUBKIT',
-    subtitle: 'Marketplace E-Commerce Multi-Clubs, Configurateur WebGL 3D & Sponsoring',
-    subtitleEn: 'Multi-Club Sports E-Commerce, Three.js 3D Kit Configurator & Sponsor Simulator',
+    title: 'BENJI',
+    shortTitle: 'BENJI',
+    subtitle: 'Marketplace E-Commerce Multi-Clubs, Configurateur de Maillots & Sponsoring',
+    subtitleEn: 'Multi-Club Sports E-Commerce, Interactive Jersey Customizer & Sponsoring',
     location: 'France · Multi-Clubs',
     year: '2026',
     status: 'Completed',
     category: 'ecommerce',
-    categoryLabel: 'E-Commerce & WebGL 3D',
-    categoryLabelEn: 'E-Commerce & WebGL 3D',
+    categoryLabel: 'E-Commerce & Configurateur',
+    categoryLabelEn: 'E-Commerce & Configurator',
     accentColor: '#10B981',
     accentSoft: '#6EE7B7',
-    role: 'Full-Stack & 3D Graphics',
-    roleEn: 'Full-Stack & WebGL 3D Engineer',
-    client: 'Plateforme Clubs Sportifs Amateurs',
+    role: 'Full-Stack & UI/UX Engineer',
+    roleEn: 'Full-Stack & UI/UX Engineer',
+    client: 'BENJI — Équipements Officiels & Clubs Amateurs',
     stack: ['React 19', 'TypeScript', 'Vite 8', 'Tailwind CSS 4', 'Three.js', 'Laravel 13', 'Sanctum', 'MySQL'],
+    liveUrl: 'https://clubkit.gts-algeria.com/',
     githubUrl: 'https://github.com/ISSAM2411/clubkit-ecommerce-sport',
     heroImages: [
-      '/screenshots/clubkit/01-home-hero.png',
-      '/screenshots/clubkit/08-product-customization.png',
-      '/screenshots/clubkit/15-sponsor-simulator.png',
+      '/screenshots/benji/thumbnail.webp',
+      '/screenshots/benji/01-home-hero.webp',
+      '/screenshots/benji/05-create-club-hero.webp',
     ],
     summary:
-      "Marketplace full-stack dédiée aux clubs sportifs amateurs : chaque club dispose d'une boutique officielle personnalisée à ses couleurs, les familles peuvent s'équiper en un clic avec transparence totale sur la somme reversée au club, et les sponsors locaux simulent en direct leur logo sur les maillots.",
+      "Marketplace full-stack dédiée aux clubs sportifs amateurs : chaque club ouvre sa boutique officielle en 5 minutes à ses couleurs, les familles équipent leurs joueurs avec transparence totale sur la somme reversée au club, et les sponsors locaux financent directement les équipes.",
     summaryEn:
-      'Full-stack marketplace empowering amateur sports clubs to launch branded storefronts, sell customized kits with transparent club fundraising, equip whole families in one click, and connect with local corporate sponsors via a live jersey logo simulator.',
+      'Full-stack marketplace empowering amateur sports clubs to launch branded storefronts in 5 minutes, sell customized kits with transparent club fundraising, equip whole families in one click, and connect with local corporate sponsors.',
     challenge:
-      'Offrir une personnalisation de maillots réaliste (3D WebGL + flocage nom/numéro SVG) tout en calculant avec exactitude la répartition financière entre coût de production, commission plateforme, suppléments flocage et reversement club/sponsor.',
+      'Offrir une création de boutique et une personnalisation de maillots fluide en temps réel tout en calculant avec exactitude la répartition financière entre coût de production, commission plateforme, suppléments flocage et reversement club/sponsor.',
     challengeEn:
-      'Deliver realistic real-time kit customization (Three.js 3D + SVG flocage) alongside transparent multi-party financial splits across production cost, platform commission, flocage fees, and club/sponsor payouts.',
+      'Deliver realistic real-time kit customization and instant club storefront onboarding alongside transparent multi-party financial splits across production cost, platform commission, flocage fees, and club/sponsor payouts.',
     solution:
-      "Développement d'un moteur Three.js procédural (maillage torse/col/manches + CanvasTexture 1024×512), d'un calculateur backend unifié (`ContributionCalculator`), et de 4 espaces complets (Acheteur/Famille, Dashboard Club, Simulateur Sponsor, Pilotage Admin + export CSV).",
+      "Développement d'un configurateur interactif de maillots (modèles, couleurs col/manches, face/dos, logo club), d'un calculateur backend unifié (`ContributionCalculator`), et d'espaces complets pour les familles, clubs, sponsors et administration.",
     solutionEn:
-      'Engineered a procedural Three.js kit renderer with 1024×512 dynamic CanvasTexture, a unified backend `ContributionCalculator`, and 4 dedicated workspaces: Family Storefront, Club Financial Dashboard, Sponsor Visual Simulator, and Platform Admin.',
+      'Engineered an interactive jersey customizer (cut, body & collar/sleeve colors, front/back, club crest), a unified backend `ContributionCalculator`, and dedicated workspaces for families, clubs, sponsors, and platform admins.',
     metrics: [
-      { value: 'Three.js', label: 'Prévisualisation 3D WebGL', labelEn: 'Real-Time 3D WebGL Preview' },
+      { value: '5 min', label: 'Ouverture boutique club clé en main', labelEn: 'Turnkey Club Storefront Setup' },
       { value: '4 Espaces', label: 'Acheteur · Club · Sponsor · Admin', labelEn: 'Buyer · Club · Sponsor · Admin' },
       { value: '100%', label: 'Transparence contribution club', labelEn: 'Transparent Club Payouts' },
       { value: 'PHPUnit', label: 'Tests API & CI/CD cPanel', labelEn: 'Automated Tests & CI/CD' },
@@ -322,37 +356,24 @@ export const PROJECTS: PortfolioProject[] = [
     bentoSpan: 'half',
     gallerySections: [
       {
-        label: 'MARKETPLACE & PARCOURS FAMILLE',
-        labelEn: 'MARKETPLACE & FAMILY STOREFRONT',
+        label: 'MARKETPLACE, CATÉGORIES & PARCOURS FAMILLES',
+        labelEn: 'MARKETPLACE, CATEGORIES & FAMILY STOREFRONTS',
         layout: 'grid',
         images: [
-          { src: '/screenshots/clubkit/01-home-hero.png', caption: 'Accueil Marketplace & Compteur Contributions', captionEn: 'Marketplace Hero & Club Ticker' },
-          { src: '/screenshots/clubkit/02-home-clubs-family.png', caption: 'Clubs Partenaires & Bannière Famille', captionEn: 'Featured Clubs & Family Banner' },
-          { src: '/screenshots/clubkit/03-home-kits-sponsor.png', caption: 'Top Ventes & Appel aux Sponsors Locaux', captionEn: 'Popular Kits & Sponsor CTA' },
-          { src: '/screenshots/clubkit/04-category-maillots.png', caption: 'Catalogue par Catégorie (Maillots)', captionEn: 'Category Catalog View' },
-          { src: '/screenshots/clubkit/05-clubs-directory.png', caption: 'Annuaire Multi-Critères des Clubs', captionEn: 'Multi-Criteria Clubs Directory' },
-          { src: '/screenshots/clubkit/06-club-shop.png', caption: 'Boutique Officielle FC Avenir Lyon', captionEn: 'FC Avenir Lyon Storefront' },
-          { src: '/screenshots/clubkit/07-club-family-pack.png', caption: 'Module « Équiper Toute la Famille »', captionEn: 'One-Click Family Recommendations' },
-          { src: '/screenshots/clubkit/08-product-customization.png', caption: 'Personnalisation Flocage Face/Dos (BENZEMA #10)', captionEn: 'Live Flocage Customization' },
-          { src: '/screenshots/clubkit/09-cart-checkout.png', caption: 'Panier Transparent & Détail Reversé', captionEn: 'Transparent Cart & Checkout' },
-          { src: '/screenshots/clubkit/10-order-tracking.png', caption: 'Suivi Logistique Commande (CMD-2026)', captionEn: 'Live Order Tracking Timeline' },
+          { src: '/screenshots/benji/01-home-hero.webp', caption: 'Accueil BENJI & Compteur Contributions Clubs', captionEn: 'BENJI Hero & Club Contributions Ticker' },
+          { src: '/screenshots/benji/02-top-categories.webp', caption: 'Top Catégories — Kits Complets, Maillots, Survêtements & Junior', captionEn: 'Top Categories — Full Kits, Jerseys, Tracksuits & Junior' },
+          { src: '/screenshots/benji/03-clubs-family.webp', caption: 'Clubs Partenaires & Bannière « Équipez Toute la Famille »', captionEn: 'Featured Partner Clubs & Family Pack Banner' },
+          { src: '/screenshots/benji/04-sponsor-how-it-works.webp', caption: 'Devenez Sponsor Local & Fonctionnement en 3 Étapes', captionEn: 'Local Sponsoring CTA & 3-Step Flow' },
         ],
       },
       {
-        label: 'DASHBOARD CLUB, SIMULATEUR SPONSOR & ADMIN',
-        labelEn: 'CLUB DASHBOARD, SPONSOR SIMULATOR & ADMIN',
+        label: 'CRÉATION DE BOUTIQUE, DESIGNER MAILLOT & DASHBOARD CLUB',
+        labelEn: 'CLUB CREATION, JERSEY DESIGNER & FINANCIAL DASHBOARD',
         layout: 'grid',
         images: [
-          { src: '/screenshots/clubkit/11-club-dashboard-finances.png', caption: 'Espace Club — Finances & Revenus Temps Réel', captionEn: 'Club Space — Financial KPIs' },
-          { src: '/screenshots/clubkit/12-club-dashboard-design.png', caption: 'Espace Club — Configurateur Design & Produits', captionEn: 'Club Space — Boutique Designer' },
-          { src: '/screenshots/clubkit/13-club-dashboard-teams.png', caption: 'Espace Club — Gestion des Équipes', captionEn: 'Club Space — Teams Management' },
-          { src: '/screenshots/clubkit/14-club-dashboard-sponsors.png', caption: 'Espace Club — Validation Demandes Sponsors', captionEn: 'Club Space — Sponsor Approvals' },
-          { src: '/screenshots/clubkit/15-sponsor-simulator.png', caption: 'Espace Sponsor — Simulateur Visuel Logo', captionEn: 'Sponsor Space — Logo Simulator' },
-          { src: '/screenshots/clubkit/16-sponsor-requests.png', caption: 'Espace Sponsor — Suivi Commandes Sponsorisées', captionEn: 'Sponsor Space — Requests Tracker' },
-          { src: '/screenshots/clubkit/17-admin-overview.png', caption: 'Admin — Pilotage GMV & Clubs', captionEn: 'Admin — Platform GMV & Clubs' },
-          { src: '/screenshots/clubkit/18-admin-sponsors.png', caption: 'Admin — Validation des Sponsors', captionEn: 'Admin — Sponsors Verification' },
-          { src: '/screenshots/clubkit/19-admin-payouts.png', caption: 'Admin — Gestion des Virements Clubs', captionEn: 'Admin — Club Payouts Ledger' },
-          { src: '/screenshots/clubkit/20-admin-logistics.png', caption: 'Admin — Suivi Logistique Global', captionEn: 'Admin — Order & Sponsor Logistics' },
+          { src: '/screenshots/benji/05-create-club-hero.webp', caption: 'Ouverture Boutique Officielle en 5 Minutes & Aperçu Maillot', captionEn: '5-Minute Club Storefront Launch & Jersey Preview' },
+          { src: '/screenshots/benji/06-create-club-designer.webp', caption: 'Formulaire Création Club & Configurateur Design de Maillot', captionEn: 'Club Registration & Interactive Jersey Designer' },
+          { src: '/screenshots/benji/07-club-dashboard-finances.webp', caption: 'Espace Club — Finances, Commandes & Visites Boutique par Jour', captionEn: 'Club Space — Financial KPIs & Daily Storefront Traffic' },
         ],
       },
     ],
@@ -376,10 +397,11 @@ export const PROJECTS: PortfolioProject[] = [
     roleEn: 'Real-Time & Data Systems Engineer',
     client: 'Maritime Intelligence / GTS',
     stack: ['Node.js', 'Express 5', 'WebSocket (ws)', 'Leaflet', 'HTML5 Canvas', 'AISStream.io', 'GFW API v3', 'Open-Meteo Marine', 'OpenSeaMap'],
+    confidential: true,
     heroImages: [
-      '/screenshots/tracking/01-radar-cockpit.png',
-      '/screenshots/tracking/02-vessel-detail-weather.png',
-      '/screenshots/tracking/04-gfw-iuu-insights-top.png',
+      '/screenshots/tracking/01-radar-cockpit.webp',
+      '/screenshots/tracking/02-vessel-detail-weather.webp',
+      '/screenshots/tracking/04-gfw-iuu-insights-top.webp',
     ],
     summary:
       "Cockpit de surveillance maritime VTS en temps réel agréguant 6 flux AIS mondiaux (AISStream, OpenSeaFeed, Pelyr, Digitraffic, VesselFinder, APRS.fi) et la constellation S-AIS, couplé à la météo marine Open-Meteo et à une console d'audit pêche illicite (IUU) sur l'API Global Fishing Watch v3.",
@@ -407,8 +429,8 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'VTS RADAR COCKPIT & VESSEL TELEMETRY',
         layout: 'single',
         images: [
-          { src: '/screenshots/tracking/01-radar-cockpit.png', caption: 'Cockpit Radar VTS — Détroit de Gibraltar & Flux AIS Live', captionEn: 'VTS Radar Cockpit — Strait of Gibraltar Live AIS' },
-          { src: '/screenshots/tracking/02-vessel-detail-weather.png', caption: 'Fiche Technique CORONA SEA, Météo Marine Open-Meteo & Sillage', captionEn: 'CORONA SEA Technical Sheet, Marine Weather & Trail' },
+          { src: '/screenshots/tracking/01-radar-cockpit.webp', caption: 'Cockpit Radar VTS — Détroit de Gibraltar & Flux AIS Live', captionEn: 'VTS Radar Cockpit — Strait of Gibraltar Live AIS' },
+          { src: '/screenshots/tracking/02-vessel-detail-weather.webp', caption: 'Fiche Technique CORONA SEA, Météo Marine Open-Meteo & Sillage', captionEn: 'CORONA SEA Technical Sheet, Marine Weather & Trail' },
         ],
       },
       {
@@ -416,9 +438,9 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'GFW v3 VESSEL REGISTRY & IUU AUDIT CONSOLE',
         layout: 'grid',
         images: [
-          { src: '/screenshots/tracking/03-gfw-vessel-registry.png', caption: 'Recherche Multi-Registres GFW v3 (« MAERSK »)', captionEn: 'GFW v3 Multi-Registry Search' },
-          { src: '/screenshots/tracking/04-gfw-iuu-insights-top.png', caption: 'Calcul d’Indice de Risque IUU & Couverture AIS', captionEn: 'IUU Risk Index & AIS Blackout KPIs' },
-          { src: '/screenshots/tracking/05-gfw-iuu-audit-table.png', caption: 'Rapport Détaillé Due Diligence & Export Audit', captionEn: 'Detailed Due Diligence Audit Table' },
+          { src: '/screenshots/tracking/03-gfw-vessel-registry.webp', caption: 'Recherche Multi-Registres GFW v3 (« MAERSK »)', captionEn: 'GFW v3 Multi-Registry Search' },
+          { src: '/screenshots/tracking/04-gfw-iuu-insights-top.webp', caption: 'Calcul d’Indice de Risque IUU & Couverture AIS', captionEn: 'IUU Risk Index & AIS Blackout KPIs' },
+          { src: '/screenshots/tracking/05-gfw-iuu-audit-table.webp', caption: 'Rapport Détaillé Due Diligence & Export Audit', captionEn: 'Detailed Due Diligence Audit Table' },
         ],
       },
     ],
@@ -445,9 +467,9 @@ export const PROJECTS: PortfolioProject[] = [
     liveUrl: 'https://abm2026.gts-algeria.com/',
     githubUrl: 'https://github.com/ISSAM2411/ABM2026',
     heroImages: [
-      '/screenshots/abm/01-hero.png',
-      '/screenshots/abm/08-questions.png',
-      '/screenshots/abm/09-moderateur.png',
+      '/screenshots/abm/thumbnail.webp',
+      '/screenshots/abm/01-hero.webp',
+      '/screenshots/abm/08-questions.webp',
     ],
     summary:
       "Plateforme officielle de la mission d'affaires bilatérale Algeria Business Meetings à Barcelone (26 Nov 2026). Intègre un portail trilingue (FR/EN/ES), l'inscription B2B avec génération PDF A4 (40 000 DA HT), l'isolation de tables `abm_` en base partagée et un système complet de Q&A en direct pour 5 panels thématiques.",
@@ -475,13 +497,13 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'BILATERAL SHOWCASE & REGISTRATION FLOW',
         layout: 'grid',
         images: [
-          { src: '/screenshots/abm/01-hero.png', caption: 'Hero Bilatéral Algérie–Espagne', captionEn: 'Bilateral Hero — Barcelona 2026' },
-          { src: '/screenshots/abm/02-mission-pillars.png', caption: 'Présentation de la Mission & 4 Piliers', captionEn: 'Mission Overview & 4 B2B Pillars' },
-          { src: '/screenshots/abm/03-opportunities.png', caption: 'Avantages & Matchmaking B2B', captionEn: 'Matchmaking Benefits' },
-          { src: '/screenshots/abm/04-speakers.png', caption: 'Intervenants d’Honneur', captionEn: 'Keynote Speakers' },
-          { src: '/screenshots/abm/05-programme-partners.png', caption: 'Programme & Partenaires Officiels', captionEn: 'Schedule & Institutional Partners' },
-          { src: '/screenshots/abm/06-inscription.png', caption: 'Portail Inscription Entreprises', captionEn: 'Registration Portal' },
-          { src: '/screenshots/abm/07-upload-bulletin.png', caption: 'Dépôt du Bulletin Signé', captionEn: 'Signed Bulletin Upload' },
+          { src: '/screenshots/abm/01-hero.webp', caption: 'Hero Bilatéral Algérie–Espagne', captionEn: 'Bilateral Hero — Barcelona 2026' },
+          { src: '/screenshots/abm/02-mission-pillars.webp', caption: 'Présentation de la Mission & 4 Piliers', captionEn: 'Mission Overview & 4 B2B Pillars' },
+          { src: '/screenshots/abm/03-opportunities.webp', caption: 'Avantages & Matchmaking B2B', captionEn: 'Matchmaking Benefits' },
+          { src: '/screenshots/abm/04-speakers.webp', caption: 'Intervenants d’Honneur', captionEn: 'Keynote Speakers' },
+          { src: '/screenshots/abm/05-programme-partners.webp', caption: 'Programme & Partenaires Officiels', captionEn: 'Schedule & Institutional Partners' },
+          { src: '/screenshots/abm/06-inscription.webp', caption: 'Portail Inscription Entreprises', captionEn: 'Registration Portal' },
+          { src: '/screenshots/abm/07-upload-bulletin.webp', caption: 'Dépôt du Bulletin Signé', captionEn: 'Signed Bulletin Upload' },
         ],
       },
       {
@@ -489,8 +511,8 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'LIVE PANEL Q&A',
         layout: 'grid',
         images: [
-          { src: '/screenshots/abm/08-questions.png', caption: 'Portail Public /questions — Envoi de questions par QR', captionEn: 'Public Q&A Portal (/questions)' },
-          { src: '/screenshots/abm/09-moderateur.png', caption: 'Console Modérateur Temps Réel (/moderateur)', captionEn: 'Real-Time Moderator Console (/moderateur)' },
+          { src: '/screenshots/abm/08-questions.webp', caption: 'Portail Public /questions — Envoi de questions par QR', captionEn: 'Public Q&A Portal (/questions)' },
+          { src: '/screenshots/abm/09-moderateur.webp', caption: 'Console Modérateur Temps Réel (/moderateur)', captionEn: 'Real-Time Moderator Console (/moderateur)' },
         ],
       },
     ],
@@ -514,10 +536,11 @@ export const PROJECTS: PortfolioProject[] = [
     roleEn: 'Desktop Architect & Lead Engineer',
     client: 'GTS Algeria (Équipes Commerciales)',
     stack: ['Electron 35', 'Node.js', 'PowerShell COM', 'Outlook / Word COM', 'ExcelJS', 'PHP / SQLite Track Server', 'NSIS Installer'],
+    confidential: true,
     heroImages: [
-      '/screenshots/gts-mailing/02-editeur-campagne.png',
-      '/screenshots/gts-mailing/04-suivi-journaux.png',
-      '/screenshots/gts-mailing/05-statistiques-clics.png',
+      '/screenshots/gts-mailing/01-accueil-campagnes.webp',
+      '/screenshots/gts-mailing/02-editeur-campagne.webp',
+      '/screenshots/gts-mailing/04-suivi-journaux.webp',
     ],
     summary:
       "Application desktop Windows 100 % autonome (installateur NSIS) pilotant Microsoft Outlook Classic et Word via un pont PowerShell COM pour orchestrer des campagnes emailing B2B multi-comptes avec rotation Round-Robin, audit anti-spam, vérification MX et suivi commercial des « Prospects Chauds ».",
@@ -545,9 +568,9 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'CAMPAIGN ORCHESTRATION, EDITOR & CONTACTS DB',
         layout: 'grid',
         images: [
-          { src: '/screenshots/gts-mailing/01-accueil-campagnes.png', caption: 'Accueil — Création, Ouverture & Duplication de Campagnes', captionEn: 'Launcher — Create, Open & Duplicate Campaigns' },
-          { src: '/screenshots/gts-mailing/02-editeur-campagne.png', caption: 'Éditeur Multi-Comptes Outlook & Design HTML en direct', captionEn: 'Multi-Account Editor & Live HTML Builder' },
-          { src: '/screenshots/gts-mailing/03-base-contacts.png', caption: 'Base de Contacts Segmentée par Tags & Synchro cPanel', captionEn: 'Segmented Contacts DB & cPanel Sync' },
+          { src: '/screenshots/gts-mailing/01-accueil-campagnes.webp', caption: 'Accueil — Création, Ouverture & Duplication de Campagnes', captionEn: 'Launcher — Create, Open & Duplicate Campaigns' },
+          { src: '/screenshots/gts-mailing/02-editeur-campagne.webp', caption: 'Éditeur Multi-Comptes Outlook & Design HTML en direct', captionEn: 'Multi-Account Editor & Live HTML Builder' },
+          { src: '/screenshots/gts-mailing/03-base-contacts.webp', caption: 'Base de Contacts Segmentée par Tags & Synchro cPanel', captionEn: 'Segmented Contacts DB & cPanel Sync' },
         ],
       },
       {
@@ -555,10 +578,10 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'LIVE MONITORING, DELIVERABILITY & HOT LEADS',
         layout: 'grid',
         images: [
-          { src: '/screenshots/gts-mailing/04-suivi-journaux.png', caption: 'Suivi Temps Réel par Tranches Horaires & Journaux', captionEn: 'Batch Scheduler & Real-Time Logs' },
-          { src: '/screenshots/gts-mailing/05-statistiques-clics.png', caption: 'Statistiques Ouvertures/Clics & Prospects Chauds', captionEn: 'Open/Click Analytics & Hot Leads' },
-          { src: '/screenshots/gts-mailing/06-score-antispam.png', caption: 'Audit & Score Anti-Spam du Contenu (90/100)', captionEn: 'Content Anti-Spam Analyzer (90/100)' },
-          { src: '/screenshots/gts-mailing/08-parametres-envoi-dark.png', caption: 'Paramètres d’Envoi, Quotas & Mode Sombre', captionEn: 'Sending Quotas & Dark Theme' },
+          { src: '/screenshots/gts-mailing/04-suivi-journaux.webp', caption: 'Suivi Temps Réel par Tranches Horaires & Journaux', captionEn: 'Batch Scheduler & Real-Time Logs' },
+          { src: '/screenshots/gts-mailing/05-statistiques-clics.webp', caption: 'Statistiques Ouvertures/Clics & Prospects Chauds', captionEn: 'Open/Click Analytics & Hot Leads' },
+          { src: '/screenshots/gts-mailing/06-score-antispam.webp', caption: 'Audit & Score Anti-Spam du Contenu (90/100)', captionEn: 'Content Anti-Spam Analyzer (90/100)' },
+          { src: '/screenshots/gts-mailing/08-parametres-envoi-dark.webp', caption: 'Paramètres d’Envoi, Quotas & Mode Sombre', captionEn: 'Sending Quotas & Dark Theme' },
         ],
       },
     ],
@@ -584,9 +607,9 @@ export const PROJECTS: PortfolioProject[] = [
     stack: ['HTML5 / CSS3 / JS', 'Tailwind CSS', 'PHP / MySQL', 'Chart.js', 'Python (pandas)', 'qrcodejs', 'cPanel'],
     liveUrl: 'https://forumdesign.gts-algeria.com/index.html',
     heroImages: [
-      '/screenshots/adf/thumbnail.jpg',
-      '/screenshots/adf/01-hero.png',
-      '/screenshots/adf/03-speakers.png',
+      '/screenshots/adf/thumbnail.webp',
+      '/screenshots/adf/01-hero.webp',
+      '/screenshots/adf/03-speakers.webp',
     ],
     summary:
       "Écosystème digital de la 1ʳᵉ édition de l'Algiers Design Forum (05 Octobre 2026 au Palais de la Culture Moufdi-Zakaria) : site éditorial déployé sur cPanel, back-office PHP/MySQL complet (528 participants uniques, 64 VIPs, 150 scans Jour-J), outil de secours 100 % hors-ligne (`secours.html`) et pipeline Python de nettoyage CSV.",
@@ -614,13 +637,13 @@ export const PROJECTS: PortfolioProject[] = [
         labelEn: 'PUBLIC EDITORIAL WEBSITE',
         layout: 'grid',
         images: [
-          { src: '/screenshots/adf/01-hero.png', caption: 'Hero — Palais de la Culture Moufdi-Zakaria', captionEn: 'Editorial Hero — Algiers' },
-          { src: '/screenshots/adf/02-about.png', caption: 'Section « Penser le design autrement »', captionEn: 'About — Rethinking Design' },
-          { src: '/screenshots/adf/03-speakers.png', caption: 'Carrousel Intervenants (Aric Chen, Zaha Hadid Foundation…)', captionEn: 'Speakers Carousel (Aric Chen & Guests)' },
-          { src: '/screenshots/adf/04-programme.png', caption: 'Programme de la Journée', captionEn: 'Full-Day Forum Schedule' },
-          { src: '/screenshots/adf/05-partners.png', caption: 'Sponsors & Partenaires Médias', captionEn: 'Sponsors & Media Partners' },
-          { src: '/screenshots/adf/06-inscription.png', caption: 'Portail Inscription', captionEn: 'Registration Portal' },
-          { src: '/screenshots/adf/07-feedback.png', caption: 'Formulaire de Satisfaction', captionEn: 'Participant Feedback Form' },
+          { src: '/screenshots/adf/01-hero.webp', caption: 'Hero — Palais de la Culture Moufdi-Zakaria', captionEn: 'Editorial Hero — Algiers' },
+          { src: '/screenshots/adf/02-about.webp', caption: 'Section « Penser le design autrement »', captionEn: 'About — Rethinking Design' },
+          { src: '/screenshots/adf/03-speakers.webp', caption: 'Carrousel Intervenants (Aric Chen, Zaha Hadid Foundation…)', captionEn: 'Speakers Carousel (Aric Chen & Guests)' },
+          { src: '/screenshots/adf/04-programme.webp', caption: 'Programme de la Journée', captionEn: 'Full-Day Forum Schedule' },
+          { src: '/screenshots/adf/05-partners.webp', caption: 'Sponsors & Partenaires Médias', captionEn: 'Sponsors & Media Partners' },
+          { src: '/screenshots/adf/06-inscription.webp', caption: 'Portail Inscription', captionEn: 'Registration Portal' },
+          { src: '/screenshots/adf/07-feedback.webp', caption: 'Formulaire de Satisfaction', captionEn: 'Participant Feedback Form' },
         ],
       },
     ],
@@ -644,7 +667,12 @@ export const PROJECTS: PortfolioProject[] = [
     roleEn: 'Full-Stack Developer',
     client: 'Sonatrach EP (Projet Académique / Entreprise)',
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'],
-    heroImages: ['/legacy/projects/sonatrach_first.svg', '/legacy/projects/sonatrach_second.svg'],
+    liveUrl: 'https://v0-projet-specialite.vercel.app/',
+    heroImages: [
+      '/screenshots/sonatrach/thumbnail.webp',
+      '/screenshots/sonatrach/01-woms-cover.webp',
+      '/screenshots/sonatrach/02-gestion-equipe.webp',
+    ],
     summary:
       "Plateforme de gestion d'entreprise conçue pour le suivi opérationnel des équipes, des ressources et des indicateurs de performance au sein de Sonatrach EP.",
     summaryEn:
@@ -664,12 +692,12 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     gallerySections: [
       {
-        label: 'INTERFACES & TABLEAUX DE BORD',
-        labelEn: 'PLATFORM INTERFACES',
+        label: 'INTERFACES & PLATEFORME WOMS',
+        labelEn: 'WOMS PLATFORM INTERFACES',
         layout: 'grid',
         images: [
-          { src: '/legacy/projects/sonatrach_first.svg', caption: 'Vue principale & Dashboard analytique', captionEn: 'Primary Dashboard Interface' },
-          { src: '/legacy/projects/sonatrach_second.svg', caption: 'Module de suivi opérationnel', captionEn: 'Operations Tracking Module' },
+          { src: '/screenshots/sonatrach/01-woms-cover.webp', caption: 'Plateforme Well Operations Monitoring System (WOMS)', captionEn: 'Well Operations Monitoring System (WOMS) Overview' },
+          { src: '/screenshots/sonatrach/02-gestion-equipe.webp', caption: 'Module Gestion d’Équipe & Personnel E&P', captionEn: 'E&P Team & Personnel Management Module' },
         ],
       },
     ],
@@ -693,6 +721,7 @@ export const PROJECTS: PortfolioProject[] = [
     roleEn: 'Creator & Core Developer',
     client: 'Projet Personnel / Open Source',
     stack: ['Electron', 'TypeScript', 'Monaco Editor', 'Node.js'],
+    liveUrl: 'https://play.google.com/store/apps/details?id=dev.moal.ken.android&hl=fr',
     githubUrl: 'https://github.com/ISSAM2411/ken-editor',
     heroImages: ['/legacy/projects/Ken_Editor_first.svg', '/legacy/projects/Ken_Editor_Phone_first.svg'],
     summary:
@@ -742,6 +771,7 @@ export const PROJECTS: PortfolioProject[] = [
     roleEn: 'Full-Stack Developer',
     client: 'École Nationale Supérieure d’Informatique (ESI)',
     stack: ['Vue.js', 'Laravel', 'MySQL', 'Elasticsearch'],
+    liveUrl: 'https://new-esi-doc.vercel.app/login',
     heroImages: ['/legacy/projects/ESI_DOC_first.svg'],
     summary:
       "Plateforme de gestion documentaire et d'archivage intelligent conçue pour l'École Nationale Supérieure d'Informatique (ESI), dotée d'un moteur d'indexation plein texte Elasticsearch.",
@@ -837,7 +867,7 @@ export const PROJECTS: PortfolioProject[] = [
     roleEn: 'Mobile Developer',
     client: 'Projet Mobilité Urbaine',
     stack: ['React Native', 'Google Maps API', 'Firebase', 'Node.js'],
-    heroImages: ['/legacy/events/Haick24.JPG'],
+    heroImages: ['/legacy/events/Haick24.webp'],
     summary:
       "Application mobile de navigation intelligente permettant d'optimiser et d'évaluer les trajets urbains grâce à l'intégration de Google Maps API et la synchronisation Firebase.",
     summaryEn:
@@ -859,129 +889,201 @@ export const PROJECTS: PortfolioProject[] = [
         label: 'CONTEXTE & MOBILITÉ',
         labelEn: 'MOBILE NAVIGATION CONTEXT',
         layout: 'single',
-        images: [{ src: '/legacy/events/Haick24.JPG', caption: 'Écosystème mobile & hackathons mobilité', captionEn: 'Mobile & Hackathon Ecosystem' }],
+        images: [{ src: '/legacy/events/Haick24.webp', caption: 'Écosystème mobile & hackathons mobilité', captionEn: 'Mobile & Hackathon Ecosystem' }],
+      },
+    ],
+  },
+  {
+    slug: 'cse-club-website',
+    index: '12',
+    title: 'CSE.CLUB',
+    shortTitle: 'CSE.CLUB',
+    subtitle: 'Site Officiel du Club Scientifique de l’ESI — Animations & Motion Design',
+    subtitleEn: 'Official Scientific Club of ESI Website — Interactive UI Animations & Motion',
+    location: 'ESI Alger · Web',
+    year: '2025',
+    status: 'Production',
+    category: 'academic',
+    categoryLabel: 'Site Web & Animations',
+    categoryLabelEn: 'Website & Motion Design',
+    accentColor: '#3B82F6',
+    accentSoft: '#93C5FD',
+    role: 'Contributeur Animations & Motion UI',
+    roleEn: 'Frontend Animations & Motion Contributor',
+    client: 'CSE — Club Scientifique de l’ESI',
+    stack: ['React', 'Next.js', 'TypeScript', 'CSS Animations', 'Motion UI', 'Tailwind CSS'],
+    liveUrl: 'https://cse.club/',
+    heroImages: [
+      '/screenshots/cse/01-hero.webp',
+      '/screenshots/cse/04-members-team.webp',
+      '/screenshots/cse/02-about.webp',
+    ],
+    summary:
+      "Site vitrine officiel du Club Scientifique de l'ESI (cse.club), l'un des plus grands clubs tech étudiants d'Algérie fondé en 2008. Contribution à l'implémentation de plusieurs animations et transitions interactives à travers les sections clés du site.",
+    summaryEn:
+      'Official website for the Scientific Club of ESI (cse.club), one of Algeria’s largest student tech clubs founded in 2008. Contributed to building interactive UI animations and smooth transitions across key sections of the platform.',
+    challenge:
+      'Apporter du dynamisme et une identité visuelle fluide à un site riche en contenus (galerie membres, carrousels, mur de partenaires et transitions de sections) sans compromettre les performances.',
+    challengeEn:
+      'Deliver fluid visual dynamics across a media-rich site—including the member showcase, interactive sections, and partner wall—while keeping scrolling and rendering smooth.',
+    solution:
+      'Intégration d’animations et de transitions UI réactives sur les sections principales du site (accueil, présentation du club, mur des partenaires « Trusted by » et grille interactive des membres).',
+    solutionEn:
+      'Implemented responsive UI animations and smooth motion transitions across key website sections, including the hero, club showcase, partner wall, and interactive members gallery.',
+    metrics: [
+      { value: 'CSE.CLUB', label: 'Site officiel en production', labelEn: 'Live Production Website' },
+      { value: 'Motion UI', label: 'Animations & transitions fluides', labelEn: 'Interactive UI Animations' },
+      { value: 'Est. 2008', label: 'Club Scientifique de l’ESI', labelEn: 'Scientific Club of ESI' },
+    ],
+    gallerySections: [
+      {
+        label: 'VITRINE OFFICIELLE & SECTIONS ANIMÉES (CSE.CLUB)',
+        labelEn: 'OFFICIAL SHOWCASE & ANIMATED SECTIONS (CSE.CLUB)',
+        layout: 'grid',
+        images: [
+          { src: '/screenshots/cse/01-hero.webp', caption: 'Hero — « Welcome to CSE, Where We Make Ideas into Reality »', captionEn: 'Hero — Welcome to CSE' },
+          { src: '/screenshots/cse/02-about.webp', caption: 'Présentation « Get to know CSE » & Galerie Club', captionEn: 'Get to Know CSE & Showcase' },
+          { src: '/screenshots/cse/03-trusted-by.webp', caption: 'Mur des Partenaires « Trusted by » & Slogan', captionEn: 'Trusted By Partners Wall' },
+          { src: '/screenshots/cse/04-members-team.webp', caption: 'Grille Interactive des Membres & Profil CSE#17 President', captionEn: 'Interactive Members Grid & Profile Panel' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'caa-2024',
+    index: '13',
+    title: 'CSE AROUND ALGERIA 24',
+    shortTitle: 'CAA 2024',
+    subtitle: 'Portail National Multi-Wilayas (+10 Wilayas) — Événement Technologique CSE',
+    subtitleEn: 'National +10 Wilayas Tech Event Website — CSE Around Algeria 2nd Edition',
+    location: 'Algérie · +10 Wilayas',
+    year: '2024',
+    status: 'Production',
+    category: 'platforms',
+    categoryLabel: 'Plateforme Événementielle',
+    categoryLabelEn: 'Event Platform & Frontend',
+    accentColor: '#84CC16',
+    accentSoft: '#BEF264',
+    role: 'Frontend Lead',
+    roleEn: 'Frontend Team Lead',
+    client: 'CSE — Club Scientifique de l’ESI',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Responsive UI', 'Interactive Carousels'],
+    liveUrl: 'https://caa-2k24.cse.club/',
+    heroImages: [
+      '/screenshots/caa-2024/01-hero.webp',
+      '/screenshots/caa-2024/03-wilayas.webp',
+      '/screenshots/caa-2024/02-about.webp',
+    ],
+    summary:
+      "Site officiel de la 2ᵉ édition de CSE Around Algeria (31 Mars 2024), un événement national simultané réunissant des clubs et étudiants dans plus de 10 wilayas autour d'ateliers (Data Science, Web, Mobile, Design, Photographie). Piloté en tant que Frontend Lead de l'équipe de développement.",
+    summaryEn:
+      'Official website for the 2nd edition of CSE Around Algeria (March 31, 2024), a simultaneous nationwide tech event uniting clubs and students across 10+ wilayas for workshops in Data Science, Web, Mobile, Design, and Photography. Led frontend development as Frontend Team Lead.',
+    challenge:
+      "Coordonner l'équipe frontend pour livrer dans les délais un portail national clair et engageant présentant les 10+ wilayas participantes, le programme des ateliers, les partenaires et le parcours d'inscription.",
+    challengeEn:
+      'Coordinate the frontend team to ship on schedule an engaging nationwide portal showcasing 10+ participating wilayas, multi-track workshops, partners, and registration.',
+    solution:
+      'Architecture frontend modulaire et responsive avec section carte héroïque, carrousel interactif des wilayas (Alger, Chlef, Blida, Sétif, Tébessa, Sidi Bel Abbès, Boumerdès…), présentation des ateliers et portail d’inscription.',
+    solutionEn:
+      'Delivered a modular, responsive frontend featuring a map-styled hero banner, interactive wilayas showcase carousel, workshop sections, FAQ, and registration call-to-action.',
+    metrics: [
+      { value: '+10 Wilayas', label: 'Édition nationale simultanée', labelEn: 'Simultaneous National Edition' },
+      { value: 'Frontend Lead', label: 'Pilotage équipe & architecture UI', labelEn: 'Team & UI Architecture Lead' },
+      { value: '5 Tracks', label: 'Data · Web · Mobile · Design · Photo', labelEn: 'Data · Web · Mobile · Design · Photo' },
+    ],
+    gallerySections: [
+      {
+        label: 'PORTAIL OFFICIEL CSE AROUND ALGERIA 2024',
+        labelEn: 'CSE AROUND ALGERIA 2024 PORTAL',
+        layout: 'grid',
+        images: [
+          { src: '/screenshots/caa-2024/01-hero.webp', caption: 'Hero — CSE Around Algeria 2024 (+10 Wilayas · 31 Mars)', captionEn: 'Hero — CSE Around Algeria 2024 (+10 Wilayas)' },
+          { src: '/screenshots/caa-2024/02-about.webp', caption: 'À propos de CAA 2 — Ateliers & Communauté', captionEn: 'About CAA 2 — Simultaneous Workshops' },
+          { src: '/screenshots/caa-2024/03-wilayas.webp', caption: 'Carrousel Interactif des +10 Wilayas Participantes', captionEn: 'Interactive +10 Wilayas Showcase Carousel' },
+          { src: '/screenshots/caa-2024/04-contact.webp', caption: 'Section Contact & Réseaux CSE', captionEn: 'Contact & Social Channels Section' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'open-source-day-2023',
+    index: '14',
+    title: 'OPEN SOURCE DAY 2023',
+    shortTitle: 'OPEN SOURCE DAY',
+    subtitle: 'Site Officiel Open Source Day (CSE × Yucca Labs) — Sections Sponsors & Footer',
+    subtitleEn: 'Official Open Source Day Website (CSE × Yucca Labs) — Sponsors & Footer Sections',
+    location: 'ESI Alger · Web',
+    year: '2023',
+    status: 'Production',
+    category: 'platforms',
+    categoryLabel: 'Site Web Événementiel',
+    categoryLabelEn: 'Event Website & Frontend',
+    accentColor: '#06B6D4',
+    accentSoft: '#67E8F9',
+    role: 'Contributeur Frontend (Sponsors & Footer)',
+    roleEn: 'Frontend Contributor (Sponsors & Footer)',
+    client: 'CSE × Yucca Labs',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Responsive UI'],
+    liveUrl: 'https://open-source-day-2023.cse.club/',
+    heroImages: [
+      '/screenshots/open-source-day-2023/01-hero.webp',
+      '/screenshots/open-source-day-2023/02-sponsors-about.webp',
+      '/screenshots/open-source-day-2023/03-agenda.webp',
+    ],
+    summary:
+      "Site officiel de l'événement Open Source Day organisé par le Club Scientifique de l'ESI (CSE) en partenariat avec Yucca Labs. Contribution à l'intégration frontend des sections Sponsors / Partenaires et Footer du site.",
+    summaryEn:
+      'Official website for Open Source Day hosted by the Scientific Club of ESI (CSE) in partnership with Yucca Labs. Contributed frontend implementation for the Sponsors/Partners section and site Footer.',
+    challenge:
+      'Intégrer de manière fidèle et responsive la mise en valeur des sponsors/partenaires et du pied de page dans la direction artistique éditoriale du site.',
+    challengeEn:
+      'Implement a responsive, pixel-faithful Sponsors/Partners showcase and Footer aligned with the event website’s code-editor visual identity.',
+    solution:
+      'Développement des composants UI de la section Sponsors (« Brought to you by ») et du Footer avec alignement multi-écrans et intégration fluide au reste de la page.',
+    solutionEn:
+      'Built responsive UI components for the Sponsors (“Brought to you by”) showcase and Footer section, integrated seamlessly into the event landing page.',
+    metrics: [
+      { value: 'CSE × Yucca', label: 'Événement Open Source ESI', labelEn: 'ESI Open Source Event' },
+      { value: 'Sponsors & Footer', label: 'Sections UI développées', labelEn: 'UI Sections Built' },
+      { value: 'Production', label: 'En ligne sur cse.club', labelEn: 'Live on cse.club' },
+    ],
+    gallerySections: [
+      {
+        label: 'SITE OFFICIEL OPEN SOURCE DAY (CSE.CLUB)',
+        labelEn: 'OPEN SOURCE DAY OFFICIAL WEBSITE',
+        layout: 'grid',
+        images: [
+          { src: '/screenshots/open-source-day-2023/01-hero.webp', caption: 'Hero — Welcome To The Open Source Day (ESI Algiers)', captionEn: 'Hero — Welcome To The Open Source Day' },
+          { src: '/screenshots/open-source-day-2023/02-sponsors-about.webp', caption: 'Section Sponsors « Brought to you by CSE × Yucca Labs » & Présentation', captionEn: 'Sponsors Section (CSE × Yucca Labs) & Overview' },
+          { src: '/screenshots/open-source-day-2023/03-agenda.webp', caption: 'Agenda Style Éditeur de Code (Open_source_day_agenda.opd)', captionEn: 'Code-Editor Styled Event Agenda' },
+        ],
       },
     ],
   },
 ];
 
 export const EVENTS_SHOWCASE: EventItem[] = [
-  {
-    id: 'ciem',
-    title: 'CIEM 2026',
-    category: 'INTERNATIONAL CONFERENCE',
-    categoryEn: 'INTERNATIONAL CONFERENCE',
-    year: '2026',
-    location: 'Hyatt Regency · Alger',
-    role: 'Plateforme Complète & App Desktop',
-    roleEn: 'Full-Stack Platform & Offline Desktop',
-    description: "4ᵉ Conférence Internationale sur l'Économie Maritime — GTS × WTC Algiers.",
-    descriptionEn: '4th International Maritime Economy Conference — GTS × WTC Algiers.',
-    image: '/screenshots/ciem/thumbnail.jpg',
-    url: 'https://ciem2026.gts-algeria.com/',
-    slugLink: '/work/ciem-2026',
-    tag: 'PRODUCTION',
-  },
-  {
-    id: 'abm',
-    title: 'ABM BARCELONA',
-    category: 'BILATERAL B2B MISSION',
-    categoryEn: 'BILATERAL B2B MISSION',
-    year: '2026',
-    location: 'Barcelone · Espagne',
-    role: 'Plateforme B2B & Live Panel Q&A',
-    roleEn: 'B2B Platform & Live Panel Q&A',
-    description: 'Algeria Business Meetings — Rencontres d’affaires Algérie–Espagne.',
-    descriptionEn: 'Algeria Business Meetings — Algeria–Spain Bilateral Matchmaking.',
-    image: '/screenshots/abm/01-hero.png',
-    url: 'https://abm2026.gts-algeria.com/',
-    slugLink: '/work/abm-barcelona-2026',
-    tag: 'LIVE Q&A',
-  },
-  {
-    id: 'adf',
-    title: 'ALGIERS DESIGN FORUM',
-    category: 'DESIGN & ARCHITECTURE',
-    categoryEn: 'DESIGN & ARCHITECTURE',
-    year: '2026',
-    location: 'Palais de la Culture · Alger',
-    role: 'Web, Admin, Data Pipeline & Secours QR',
-    roleEn: 'Web, Admin, Data Pipeline & Offline QR',
-    description: '528 participants uniques · 300+ agences & universités · Aric Chen & invités.',
-    descriptionEn: '528 unique attendees · 300+ agencies & universities · Aric Chen & guests.',
-    image: '/screenshots/adf/thumbnail.jpg',
-    url: 'https://forumdesign.gts-algeria.com/index.html',
-    slugLink: '/work/adf-2026',
-    tag: '528 PARTICIPANTS',
-  },
-  {
-    id: 'haick24',
-    title: 'HAICK 24',
-    category: 'AI & DATA HACKATHON',
-    categoryEn: 'AI & DATA HACKATHON',
-    year: '2024',
-    location: 'ESI Alger · CSE Club',
-    role: 'Président & Organisation CSE',
-    roleEn: 'CSE Club Leadership & Tech',
-    description: 'Compétition nationale d’intelligence artificielle et de science des données au CSE.',
-    descriptionEn: 'National AI & Data Science Hackathon hosted by CSE Club at ESI.',
-    image: '/legacy/events/Haick24.JPG',
-    tag: 'CSE CLUB',
-  },
-  {
-    id: 'devfest',
-    title: 'DEVFEST ALGIERS',
-    category: 'DEVELOPER CONFERENCE',
-    categoryEn: 'DEVELOPER CONFERENCE',
-    year: '2025',
-    location: 'Alger · GDG & CSE',
-    role: 'Communauté & Leadership',
-    roleEn: 'Community Leadership',
-    description: 'Rencontre majeure des développeurs, conférences cloud, IA et génie logiciel.',
-    descriptionEn: 'Flagship developer festival featuring cloud, AI, and software engineering talks.',
-    image: '/legacy/events/Devfest25.JPG',
-    tag: 'COMMUNITY',
-  },
-  {
-    id: 'datahack',
-    title: 'DATAHACK',
-    category: 'DATA SCIENCE CHALLENGE',
-    categoryEn: 'DATA SCIENCE CHALLENGE',
-    year: '2024',
-    location: 'ESI Alger · CSE Club',
-    role: 'Organisation & Coaching',
-    roleEn: 'Organization & Tech Mentoring',
-    description: 'Hackathon intensif autour du machine learning et de la visualisation de données.',
-    descriptionEn: 'Intensive machine learning and data engineering hackathon.',
-    image: '/legacy/events/Datahack2.JPG',
-    tag: 'DATA / AI',
-  },
-  {
-    id: 'hackin',
-    title: 'HACK!N',
-    category: 'INNOVATION SPRINT',
-    categoryEn: 'INNOVATION SPRINT',
-    year: '2024',
-    location: 'ESI Alger',
-    role: 'Équipe CSE Club',
-    roleEn: 'CSE Club Team',
-    description: 'Sprint d’innovation produit et prototypage rapide en équipe.',
-    descriptionEn: 'Rapid product prototyping and software engineering hackathon.',
-    image: '/legacy/events/Hackin7.JPG',
-    tag: 'HACKATHON',
-  },
-  {
-    id: 'opensource',
-    title: 'OPEN SOURCE DAY',
-    category: 'WORKSHOPS & CONFERENCES',
-    categoryEn: 'WORKSHOPS & CONFERENCES',
-    year: '2024',
-    location: 'ESI Alger',
-    role: 'Initiatives Open Source CSE',
-    roleEn: 'CSE Open Source Initiative',
-    description: 'Promotion des outils libres, contributions Git et culture open source.',
-    descriptionEn: 'Workshops and talks promoting open-source culture and engineering collaboration.',
-    image: '/legacy/events/opensource.jpg',
-    tag: 'OPEN SOURCE',
-  },
+  { id: 'adf-1', title: 'Algiers Design Forum', date: '10 Oct 2026', dateEn: '10 Oct 2026', image: '/events/adf.webp' },
+  { id: 'dh3-1', title: 'DataHack 3', date: 'Fév 2026', dateEn: 'Feb 2026', image: '/events/dh3-1.webp' },
+  { id: 'dh3-2', title: 'DataHack 3', date: 'Fév 2026', dateEn: 'Feb 2026', image: '/events/dh3-2.webp' },
+  { id: 'wd25', title: 'Welcome Day 25', date: 'Nov 2025', dateEn: 'Nov 2025', image: '/events/wd25.webp' },
+  { id: 'ccc-1', title: 'CSE Coding Contest', date: 'Juin 2025', dateEn: 'June 2025', image: '/events/ccc-1.webp' },
+  { id: 'ccc-2', title: 'CSE Coding Contest', date: 'Juin 2025', dateEn: 'June 2025', image: '/events/ccc-2.webp' },
+  { id: 'haick', title: 'HAICK', date: 'Juin 2025', dateEn: 'June 2025', image: '/events/haick.webp' },
+  { id: 'dh2-1', title: 'DataHack 2', date: 'Fév 2025', dateEn: 'Feb 2025', image: '/events/dh2-1.webp' },
+  { id: 'dh2-2', title: 'DataHack 2', date: 'Fév 2025', dateEn: 'Feb 2025', image: '/events/dh2-2.webp' },
+  { id: 'dh2-3', title: 'DataHack 2', date: 'Fév 2025', dateEn: 'Feb 2025', image: '/events/dh2-3.webp' },
+  { id: 'hackin7', title: 'Hack!n 7', date: 'Fév 2025', dateEn: 'Feb 2025', image: '/events/hackin7.webp' },
+  { id: 'wd24-1', title: 'Welcome Day 24', date: 'Nov 2024', dateEn: 'Nov 2024', image: '/events/wd24-1.webp' },
+  { id: 'wd24-2', title: 'Welcome Day 24', date: 'Nov 2024', dateEn: 'Nov 2024', image: '/events/wd24-2.webp' },
+  { id: 'devfest', title: 'DevFest Algiers', date: 'Sept 2024', dateEn: 'Sept 2024', image: '/events/devfest.webp' },
+  { id: 'devsprint2', title: 'DevSprint 2', image: '/events/devsprint2.webp' },
+  { id: 'devsprint1', title: 'DevSprint 1', image: '/events/devsprint1.webp' },
+  { id: 'ghack', title: 'G-Hack', date: 'Mars 2024', dateEn: 'Mar 2024', image: '/events/ghack.webp' },
+  { id: 'datahack1', title: 'DataHack 1', date: 'Fév 2024', dateEn: 'Feb 2024', image: '/events/datahack1.webp' },
+  { id: 'hackin6-1', title: 'Hack!n 6', date: 'Fév 2024', dateEn: 'Feb 2024', image: '/events/hackin6-1.webp' },
+  { id: 'hackin6-2', title: 'Hack!n 6', date: 'Fév 2024', dateEn: 'Feb 2024', image: '/events/hackin6-2.webp' },
+  { id: 'opensource', title: 'Open Source Day', date: 'Fév 2024', dateEn: 'Feb 2024', image: '/events/opensource.webp' },
+  { id: 'chessbreak', title: 'Chess Break', date: 'Déc 2023', dateEn: 'Dec 2023', image: '/events/chessbreak.webp' },
+  { id: 'hackin5', title: 'Hack!n 5', date: 'Fév 2023', dateEn: 'Feb 2023', image: '/events/hackin5.webp' },
 ];

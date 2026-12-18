@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Maximize2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { PROJECTS } from '../data/portfolioData';
@@ -140,27 +140,36 @@ export function ProjectDetailPage({ lang }: ProjectDetailPageProps) {
 
               {/* Action Links (itssharl.ee ↗ view the website) */}
               <div className="pt-2 flex flex-wrap items-center gap-6 font-mono text-xs tracking-[0.16em] uppercase">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-white hover:text-[#00FB96] transition-colors"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                    <span>{lang === 'fr' ? 'VOIR LE SITE EN LIGNE' : 'VIEW THE WEBSITE'}</span>
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-white/80 hover:text-[#D4B3FF] transition-colors"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                    <span>{lang === 'fr' ? 'CODE SOURCE GITHUB' : 'GITHUB REPOSITORY'}</span>
-                  </a>
+                {project.confidential ? (
+                  <span className="inline-flex items-center gap-2 border border-white/20 bg-white/[0.04] px-3.5 py-2 text-white/75">
+                    <Lock className="w-3.5 h-3.5" style={{ color: project.accentSoft }} />
+                    <span>{lang === 'fr' ? 'CONFIDENTIEL — LIENS PRIVÉS' : 'CONFIDENTIAL — PRIVATE LINKS'}</span>
+                  </span>
+                ) : (
+                  <>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 text-white hover:text-[#00FB96] transition-colors"
+                      >
+                        <ArrowUpRight className="w-4 h-4" />
+                        <span>{lang === 'fr' ? 'VOIR LE SITE EN LIGNE' : 'VIEW THE WEBSITE'}</span>
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 text-white/80 hover:text-[#D4B3FF] transition-colors"
+                      >
+                        <ArrowUpRight className="w-4 h-4" />
+                        <span>{lang === 'fr' ? 'CODE SOURCE GITHUB' : 'GITHUB REPOSITORY'}</span>
+                      </a>
+                    )}
+                  </>
                 )}
               </div>
             </div>

@@ -88,8 +88,8 @@ export function Hero({ lang, ready }: HeroProps) {
           ref={metaRef}
           className="mt-6 sm:mt-7 flex flex-col items-center gap-1.5 font-mono text-[9.5px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.22em] uppercase text-white/85 px-2"
         >
-          <p>{lang === 'fr' ? 'INGÉNIEUR LOGICIEL & DÉVELOPPEUR FULL-STACK' : 'SOFTWARE ENGINEER & FULL-STACK DEVELOPER'}</p>
-          <p className="text-white/65">ESI ALGIERS • CSE PRESIDENT • OURQUILANE</p>
+          <p>{lang === 'fr' ? "CTO @ GLOBAL TRADE SUPPORT • DÉVELOPPEUR WEB & SPÉCIALISTE SEO" : 'CTO @ GLOBAL TRADE SUPPORT • WEB DEVELOPER & SEO SPECIALIST'}</p>
+          <p className="text-white/65">STATE ENGINEER &amp; MSc CS (ESI) • EX-CSE PRESIDENT</p>
           <p className="text-[#00FB96]">ALGIERS, ALGERIA • EST. 2021</p>
           <div className="mt-3 text-white/65">
             <Globe className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.2] animate-spin-slow" />
@@ -112,8 +112,8 @@ export function Hero({ lang, ready }: HeroProps) {
           <div className="flex items-start justify-between gap-3">
             <p className="font-mono text-[10px] leading-[1.45] tracking-[0.06em] uppercase font-medium">
               {lang === 'fr'
-                ? 'EXPLOREZ MES 11 PROJETS FULL-STACK, WEBGL 3D, AIS & DESKTOP'
-                : 'DISCOVER HOW I BUILD — 11 FULL-STACK, 3D & REAL-TIME SYSTEMS'}
+                ? 'EXPLOREZ MES 14 PROJETS FULL-STACK, WEBGL 3D, AIS & DESKTOP'
+                : 'DISCOVER HOW I BUILD — 14 FULL-STACK, 3D & REAL-TIME SYSTEMS'}
             </p>
             <button
               onClick={() => setCardVisible(false)}

@@ -66,7 +66,7 @@ function PortfolioShell() {
         <Route
           path="/"
           element={
-            <main className="overflow-x-hidden">
+            <main className="overflow-x-clip">
               <Hero lang={lang} ready={ready} />
               <AboutExperience lang={lang} />
               <ProjectsSection lang={lang} />
@@ -74,6 +74,7 @@ function PortfolioShell() {
             </main>
           }
         />
+        <Route path="/work/clubkit-ecommerce" element={<Navigate to="/work/benji-ecommerce" replace />} />
         <Route path="/work/:slug" element={<ProjectDetailPage lang={lang} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

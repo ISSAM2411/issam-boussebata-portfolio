@@ -1,4 +1,4 @@
-import { Briefcase, Github, GraduationCap, Linkedin, Mail, Trophy } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Github, GraduationCap, Linkedin, Mail, Trophy } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { PROFILE, SKILLS_GROUPS, TIMELINE } from '../data/portfolioData';
 import { useDirectionalReveal } from '../hooks/useDirectionalReveal';
@@ -37,7 +37,9 @@ export function AboutExperience({ lang }: AboutExperienceProps) {
             </h2>
           </div>
           <p data-reveal="right" className="font-mono text-xs tracking-[0.16em] uppercase text-white/50">
-            ESI ALGIERS • 2CS SIT • CSE PRESIDENT
+            {lang === 'fr'
+              ? 'CTO @ GLOBAL TRADE SUPPORT • INGÉNIEUR & MASTER ESI'
+              : 'CTO @ GLOBAL TRADE SUPPORT • STATE ENGINEER & MSc CS'}
           </p>
         </div>
 
@@ -71,10 +73,10 @@ export function AboutExperience({ lang }: AboutExperienceProps) {
             {/* Quick KPI Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-white/10 py-6">
               {[
-                { val: '11+', fr: 'Projets Livrés', en: 'Projects Built' },
-                { val: '3 Live', fr: 'Plateformes cPanel', en: 'Live Platforms' },
+                { val: '14+', fr: 'Projets Livrés', en: 'Projects Built' },
+                { val: 'CTO', fr: 'Global Trade Support', en: 'Global Trade Support' },
                 { val: '25k+', fr: 'Flux Temps Réel', en: 'Real-Time Entities' },
-                { val: '4ᵉ Année', fr: 'Cycle Ingénieur ESI', en: 'ESI Engineering' },
+                { val: lang === 'fr' ? '2 Diplômes' : '2 Degrees', fr: "Ingénieur d'État & Master", en: 'State Eng. & MSc CS' },
               ].map((stat) => (
                 <div key={stat.val}>
                   <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#00FB96]">{stat.val}</div>
@@ -155,9 +157,22 @@ export function AboutExperience({ lang }: AboutExperienceProps) {
               {items.map((item, idx) => (
                 <div key={idx} className="relative group">
                   <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 bg-[#0A0A0C] border border-[#00FB96] group-hover:bg-[#00FB96] transition-colors" />
-                  <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#00FB96]">
-                    {item.period}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#00FB96]">
+                      {lang === 'fr' ? item.period : item.periodEn || item.period}
+                    </span>
+                    {item.url && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em] uppercase text-[#D4B3FF] hover:text-[#00FB96] transition-colors"
+                      >
+                        <span>{item.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
                   <h4 className="mt-1 font-display text-lg font-bold text-white">
                     {lang === 'fr' ? item.title : item.titleEn}
                   </h4>

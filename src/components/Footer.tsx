@@ -58,7 +58,7 @@ export function Footer({ lang }: FooterProps) {
             </h2>
           </div>
           <span data-reveal="right" className="font-mono text-[11px] tracking-[0.2em] uppercase text-white/50">
-            OPEN FOR ENGINEERING ROLES &amp; PROJECTS
+            CTO @ GLOBAL TRADE SUPPORT • ALGIERS &amp; GLOBAL
           </span>
         </div>
 
@@ -148,20 +148,20 @@ export function Footer({ lang }: FooterProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-white/10 pb-5">
               <div>
                 <div className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-[#00FB96]">
-                  {lang === 'fr' ? 'BASE & ÉCOLE' : 'BASE & EDUCATION'}
+                  {lang === 'fr' ? 'DIPLÔMES & ÉCOLE' : 'DEGREES & BASE'}
                 </div>
                 <p className="mt-2 text-sm text-white/80 leading-relaxed">
-                  ESI Alger — Oued Smar
+                  {lang === 'fr' ? "Ingénieur d'État & Master CS" : 'State Engineer & MSc CS'}
                   <br />
-                  Alger, Algérie
+                  ESI Alger — Oued Smar
                 </p>
               </div>
               <div>
                 <div className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-[#00FB96]">
-                  {lang === 'fr' ? 'COLLABORATION' : 'AVAILABILITY'}
+                  {lang === 'fr' ? 'POSTE ACTUEL' : 'CURRENT ROLE'}
                 </div>
                 <p className="mt-2 text-sm text-white/80 leading-relaxed">
-                  Full-Stack · 3D · Desktop
+                  CTO — Global Trade Support
                   <br />
                   Algérie · Europe · Remote
                 </p>
@@ -280,8 +280,8 @@ export function Footer({ lang }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link to="/work/clubkit-ecommerce" className="hover:text-[#00FB96] transition-colors">
-                  ClubKit 3D
+                <Link to="/work/benji-ecommerce" className="hover:text-[#00FB96] transition-colors">
+                  BENJI
                 </Link>
               </li>
               <li>
@@ -332,6 +332,21 @@ export function Footer({ lang }: FooterProps) {
                   Easy Quest
                 </Link>
               </li>
+              <li>
+                <Link to="/work/cse-club-website" className="hover:text-[#00FB96] transition-colors">
+                  CSE.CLUB
+                </Link>
+              </li>
+              <li>
+                <Link to="/work/caa-2024" className="hover:text-[#00FB96] transition-colors">
+                  CAA 2024
+                </Link>
+              </li>
+              <li>
+                <Link to="/work/open-source-day-2023" className="hover:text-[#00FB96] transition-colors">
+                  Open Source Day 2023
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -352,7 +367,7 @@ export function Footer({ lang }: FooterProps) {
               </li>
               <li>
                 <a href="#projects" className="hover:text-[#00FB96] transition-colors">
-                  {lang === 'fr' ? 'Nos réalisations' : 'Projects'}
+                  {lang === 'fr' ? 'Mes projets' : 'Projects'}
                 </a>
               </li>
               <li>
